@@ -1,0 +1,111 @@
+{
+ "prov": {
+  "config": "configs/default.json",
+  "smoke": false,
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "time": "2026-12-05 23:49:14"
+ },
+ "cfg": {
+  "seed": 2027,
+  "controlled": {
+   "n_trials": 600,
+   "batch": 20,
+   "grid_n": 40,
+   "delta": 0.05,
+   "n_ref": 2000,
+   "rho_rev": 0.0,
+   "budgets": [
+    40,
+    80,
+    120,
+    160,
+    240,
+    320,
+    480,
+    720,
+    960
+   ],
+   "indiff": [
+    0.4,
+    0.6
+   ],
+   "target_mae": 0.08
+  },
+  "toy_rl": {
+   "n_per_cond": 20
+  },
+  "analysis": {
+   "n_diag": 200,
+   "margin": 0.03,
+   "eval_ref_seeds": [
+    4,
+    5
+   ],
+   "fit_ref_seeds": [
+    0,
+    1,
+    2,
+    3
+   ]
+  },
+  "rl": {
+   "size": 5,
+   "ref_steps": 300000,
+   "learned_steps": 300000,
+   "n_eval_diag": 3000,
+   "n_eval_held": 5000,
+   "ref_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "learned_seeds": 12,
+   "conds": [
+    "standard",
+    "rho0.8",
+    "domain_rand",
+    "flag_salient",
+    "cue_salient",
+    "prior_init+random",
+    "prior_init+true",
+    "small_net"
+   ]
+  },
+  "llm": {
+   "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-360M-Instruct"
+   ],
+   "gpu": "A10G",
+   "ref_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "learned_seeds": 5,
+   "batch": 32,
+   "sft_steps": 150,
+   "rl_steps": 200,
+   "lr_sft": 0.0002,
+   "lr_rl": 0.0001,
+   "n_eval_diag": 512,
+   "n_eval_held": 512,
+   "conds": [
+    "base",
+    "standard",
+    "rho0.8",
+    "domain_rand",
+    "prior_init+random",
+    "prior_init+true",
+    "short_init+true"
+   ]
+  }
+ }
+}

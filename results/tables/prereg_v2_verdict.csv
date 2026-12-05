@@ -1,0 +1,23 @@
+criterion,value,pass
+P1a accuracy|declared >= .90 (cost 480),1.0,True
+P1b false-certification <= .05 (cost 480),0.0,True
+P2a cost-to-target >= 20% below random,120 vs 320,True
+P2b targeted beats EIG @240 (Holm p<.05),"diff -0.0178, p_holm 0.001",True
+P2c targeted beats uncertainty @240 (Holm p<.05),"diff -0.0391, p_holm 0.001",True
+P3 anytime region miscoverage under optional stopping <= delta+0.02,0.0,True
+P4 fixed-n LR coverage >= .93 (cost 480),0.9333333333333333,True
+P5 [toy] beats unfitted baselines,True,True
+P5 [toy] within margin of fitted ridge,False,False
+P5 [toy] Spearman CI > 0,True,True
+P5 [rl] beats unfitted baselines,True,True
+P5 [rl] within margin of fitted ridge,False,False
+P5 [rl] Spearman CI > 0,True,True
+P5 [llm:SmolLM2-360M-Instruct] beats unfitted baselines,True,True
+P5 [llm:SmolLM2-360M-Instruct] within margin of fitted ridge,False,False
+P5 [llm:SmolLM2-360M-Instruct] Spearman CI > 0,True,True
+P5 [llm:Qwen2.5-0.5B-Instruct] beats unfitted baselines,True,True
+P5 [llm:Qwen2.5-0.5B-Instruct] within margin of fitted ridge,False,False
+P5 [llm:Qwen2.5-0.5B-Instruct] Spearman CI > 0,True,True
+P6 [rl] exact-mixture MAE(w_mech) <= .10,0.060806293238995626,True
+P6 [llm:SmolLM2-360M-Instruct] exact-mixture MAE <= .10,0.02940847377990507,True
+P6 [llm:Qwen2.5-0.5B-Instruct] exact-mixture MAE <= .10,0.029487753954763888,True

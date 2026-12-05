@@ -62,7 +62,8 @@ def predictive_table(df, vkeys, seed=0, nb=1500, margin=0.03):
     for k, P in preds.items():
         pv, yv = P.ravel(), Y.ravel()
         rm = cluster_bootstrap(lambda ix: float(np.sqrt(np.mean((pv[ix] - yv[ix]) ** 2))), agent, rng, nb)
-        sp = cluster_bootstrap(lambda ix: spearmanr(pv[ix], yv[ix])[0] if np.std(pv[ix]) > 0 else np.nan, agent, rng, nb)
+        sp = cluster_bootstrap(lambda ix: spearmanr(pv[ix], yv[ix])[0] if (np.std(pv[ix]) > 0 and np.std(yv[ix]) > 0) else np.nan, agent, rng, nb)
+        # sp = cluster_bootstrap(lambda ix: spearmanr(pv[ix], yv[ix])[0] if np.std(pv[ix]) > 0 else np.nan, agent, rng, nb)
         rows.append(dict(predictor=k, rmse=rm[0], rmse_lo=rm[1], rmse_hi=rm[2], spearman=sp[0], sp_lo=sp[1], sp_hi=sp[2]))
     t = pd.DataFrame(rows).set_index("predictor")
     unfitted = ["IID score", "ordinary OOD (I4 label shift)", "mean diagnostic score (unfitted)"]

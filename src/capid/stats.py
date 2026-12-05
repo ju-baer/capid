@@ -21,4 +21,6 @@ def cluster_bootstrap(stat_fn, clusters, rng, nb=2000):
         pick = rng.choice(u, len(u)); idx = np.concatenate([members[c] for c in pick])
         v = stat_fn(idx)
         if np.isfinite(v): bs.append(v)
+    if len(bs) < 2:                       # statistic undefined on (almost) every resample
+        return float(pt), float("nan"), float("nan")
     return float(pt), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))

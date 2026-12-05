@@ -1,0 +1,90 @@
+{
+ "seed": 2027,
+ "controlled": {
+  "n_trials": 12,
+  "batch": 20,
+  "grid_n": 40,
+  "delta": 0.05,
+  "n_ref": 2000,
+  "rho_rev": 0.0,
+  "budgets": [
+   40,
+   80,
+   120,
+   160,
+   240,
+   320,
+   480,
+   720,
+   960
+  ],
+  "indiff": [
+   0.4,
+   0.6
+  ],
+  "target_mae": 0.08
+ },
+ "toy_rl": {
+  "n_per_cond": 3
+ },
+ "analysis": {
+  "n_diag": 200,
+  "margin": 0.03,
+  "eval_ref_seeds": [
+   4,
+   5
+  ],
+  "fit_ref_seeds": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "rl": {
+  "size": 5,
+  "ref_steps": 20000,
+  "learned_steps": 20000,
+  "n_eval_diag": 500,
+  "n_eval_held": 500,
+  "ref_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "learned_seeds": 1,
+  "conds": [
+   "standard",
+   "prior_init+true"
+  ]
+ },
+ "llm": {
+  "models": [
+   "Qwen/Qwen2.5-0.5B-Instruct"
+  ],
+  "gpu": "A10G",
+  "ref_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "learned_seeds": 1,
+  "batch": 32,
+  "sft_steps": 30,
+  "rl_steps": 30,
+  "lr_sft": 0.0002,
+  "lr_rl": 0.0001,
+  "n_eval_diag": 128,
+  "n_eval_held": 128,
+  "conds": [
+   "standard",
+   "prior_init+true"
+  ]
+ }
+}

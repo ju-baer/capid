@@ -1,0 +1,8 @@
+# LOCAL (laptop / VS Code kernel). Torch is NOT needed locally: all training runs on Modal.
+numpy
+scipy
+pandas
+matplotlib
+modal
+ipykernel
+pytest

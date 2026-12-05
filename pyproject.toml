@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "capid"
+version = "0.2.0"
+description = "CAPID: certifying what an RL / LLM agent has learned via validity-constrained interventions"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "scipy>=1.11", "pandas>=2.0", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+remote = ["torch>=2.2", "transformers>=4.44", "peft>=0.12", "accelerate>=0.33"]
+dev = ["pytest", "ipykernel", "modal"]
+
+[tool.setuptools.packages.find]
+where = ["src"]

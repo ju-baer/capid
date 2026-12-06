@@ -2,7 +2,7 @@
 (a certificate is issued only if every plausible A agrees)."""
 from __future__ import annotations
 import numpy as np
-from ...capid_v3_patch.src.capid.inference import MixtureModel, anytime_mask, _dec
+from .inference import MixtureModel, anytime_mask, _dec
 from .spec import KNAMES
 
 def bootstrap_A_records(records, keys, seeds, B, rng, names=KNAMES, target=0.8):

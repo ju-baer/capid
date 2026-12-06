@@ -20,7 +20,7 @@ def choose(model, rule, cand, post, rng, cost, picks=None):
     if rule == "unc":
         pb = np.array([post @ model.P[i] for i in cand]); return cand[int(np.argmax(pb * (1 - pb) + 1e-9 * rng.random(len(cand))))]
     if rule in ("gcopt", "scopt"):
-        from .design_v3 import greedy_copt, static_pick
+        from ....src.capid.design_v3 import greedy_copt, static_pick
         return greedy_copt(model, cand, post, picks, cost, rng) if rule == "gcopt" else static_pick(model, cand, picks, cost, rng)
     K = model.grid.shape[1]; tw = np.ones(K) if rule == "aopt" else np.eye(K)[0]          # 'targ' = decision-targeted (w_mech)
     sc = [(gain(model, post, i, "eig") if rule == "eig" else gain(model, post, i, "v", tw)) / cost[i] + 1e-12 * rng.random() for i in cand]

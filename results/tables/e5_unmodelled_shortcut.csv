@@ -1,0 +1,2 @@
+,model,n_agents,n_pos_reliant,sigma_min_K3,sigma_min_K4_noP,sigma_min_K4_withP,false_mech_K3,false_mech_K4noP,false_mech_K4,flag_AUC_K3,flag_rate_K3_posreliant,heldout_rmse_K3,heldout_rmse_K4
+Qwen2.5-1.5B-Instruct,Qwen2.5-1.5B-Instruct,2,0,0.5752056589442668,0.28023531193696416,0.5120490201505205,,,,,,0.16504431875001385,0.16503856470138512

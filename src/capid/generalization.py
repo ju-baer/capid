@@ -39,14 +39,37 @@ def cross_tier(dfs, lam=1.0):
             rows.append(dict(train=a, test=b, ridge_rmse=rmse(f(Xb.reshape(-1, Xb.shape[2])), Tb.ravel()), capid_rmse=rmse(Pb, Tb)))
     return pd.DataFrame(rows)
 
+
 def label_budget(df, A_held, budgets, reps=100, lam=1.0, seed=0):
     X, T, P = build_pairs(df, A_held); na = len(df); rng = np.random.default_rng(seed); rows = []
     for m in budgets:
-        if m >= na - 3: continue
+        if m >= na - 3:
+            continue
         e_r, e_c = [], []
         for _ in range(reps):
             tr = rng.choice(na, m, replace=False); te = np.setdiff1d(np.arange(na), tr)
-            f = _ridge(X[tr].reshape(-1, X.shape[2]), T[tr].ravel(), lam); e_r.append(rmse(f(X[te].reshape(-1, X.shape[2])), T[te].ravel())); e_c.append(rmse(P[te], T[te]))
+            f = _ridge(X[tr].reshape(-1, X.shape[2]), T[tr].ravel(), lam)
+            e_r.append(rmse(f(X[te].reshape(-1, X.shape[2])), T[te].ravel())); e_c.append(rmse(P[te], T[te]))
         rows.append(dict(n_labelled_agents=m, ridge_rmse=np.mean(e_r), ridge_sd=np.std(e_r), capid_rmse=np.mean(e_c)))
-    out = pd.DataFrame(rows); cross = out[out.ridge_rmse <= out.capid_rmse]
+    out = pd.DataFrame(rows, columns=["n_labelled_agents", "ridge_rmse", "ridge_sd", "capid_rmse"])
+    if out.empty:
+        print(f"label_budget: only {na} agents; all budgets skipped (need agents > budget + 3)")
+        return out, None
+    cross = out[out.ridge_rmse <= out.capid_rmse]
     return out, (int(cross.n_labelled_agents.iloc[0]) if len(cross) else None)
+
+# def label_budget(df, A_held, budgets, reps=100, lam=1.0, seed=0):
+#     X, T, P = build_pairs(df, A_held); na = len(df); rng = np.random.default_rng(seed); rows = []
+#     for m in budgets:
+#         if m >= na - 3: continue
+#         e_r, e_c = [], []
+#         for _ in range(reps):
+#             tr = rng.choice(na, m, replace=False); te = np.setdiff1d(np.arange(na), tr)
+#             f = _ridge(X[tr].reshape(-1, X.shape[2]), T[tr].ravel(), lam); e_r.append(rmse(f(X[te].reshape(-1, X.shape[2])), T[te].ravel())); e_c.append(rmse(P[te], T[te]))
+#         rows.append(dict(n_labelled_agents=m, ridge_rmse=np.mean(e_r), ridge_sd=np.std(e_r), capid_rmse=np.mean(e_c)))
+#         out = pd.DataFrame(rows, columns=["n_labelled_agents", "ridge_rmse", "ridge_sd", "capid_rmse"])
+#     if out.empty:
+#         print(f"label_budget: only {na} agents; all budgets skipped (need > budget+3 agents)")
+#         return out, None
+#     cross = out[out.ridge_rmse <= out.capid_rmse]
+#     return out, (int(cross.n_labelled_agents.iloc[0]) if len(cross) else None)

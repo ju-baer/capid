@@ -1,0 +1,11 @@
+criterion,value,pass
+Q1 targeted beats EIG on MAE AND on full-mixture L1 (Holm),dMAE -0.0178 p 0.001; dL1 0.0516 p 0.001,False
+"Q1 targeted beats seq c-opt (MAE, Holm)",d -0.0343 p 0.001,True
+"Q1 targeted beats static c-opt (MAE, Holm)",d -0.0031 p 0.778,False
+Q2 boundary truths: risk at delta=.05 <= .05,"risk 0.000, coverage 0.100",True
+Q3 robust region coverage >= .93 for n_ref>=1000,"[1.0, 1.0]",True
+Q4 [Qwen2.5-1.5B-Instruct] CAPID beats unfitted baselines on EXOTIC shifts,0.139 vs 0.026,False
+"Q4 [Qwen2.5-1.5B-Instruct] CAPID beats stacked ridge, leave-family-out","{'ridge_rmse': 0.237, 'capid_rmse': 0.126}",False
+Q4 [Qwen2.5-1.5B-Instruct] ridge needs >20 labelled agents to match CAPID,,True
+Q5 [Qwen2.5-1.5B-Instruct] K=4 w/o position interventions near-unidentifiable,0.280 vs 0.512,False
+Q5 [Qwen2.5-1.5B-Instruct] K=4+P cuts false mech-dominance vs K=3 by >=2x,nan -> nan,

@@ -150,7 +150,8 @@
   ],
   "conds_U": [
    "standard_U",
-   "posonly_U"
+   "posonly_U",
+    "posnoisy_U"
   ]
  }
 }

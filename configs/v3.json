@@ -171,7 +171,8 @@
    "rho0.8_U",
    "domain_rand_U",
    "posdr_U",
-   "posonly_U"
+   "posonly_U",
+   "posnoisy_U"
   ]
  }
 }

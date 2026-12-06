@@ -1,10 +1,10 @@
 """Tier-1 controlled experiments: truth = known mixture. Deterministic per trial id => trivially parallel (local pool or Modal .map)."""
-# from __future__ import annotations
-# import json, functools
-# import numpy as np
-# from .spec import diag_family, toy_A
-# from .inference import MixtureModel, summarize
-# from .design import run_adaptive, state_at
+from __future__ import annotations
+import json, functools
+import numpy as np
+from .spec import diag_family, toy_A
+from .inference import MixtureModel, summarize
+from .design import run_adaptive, state_at
 
 # METHODS = {  # name: (rule, may_pick_invalid)
 #     "IID-only": ("iid", False), "random": ("random", False), "uncertainty": ("unc", False),
@@ -59,12 +59,12 @@
 
 
 """Tier-1 controlled experiments. [v3: adds seq/static c-optimal competitors]"""
-from __future__ import annotations
-import json, functools
-import numpy as np
-from .spec import diag_family, toy_A
-from .inference import MixtureModel, summarize
-from .design import run_adaptive, state_at
+# from __future__ import annotations
+# import json, functools
+# import numpy as np
+# from .spec import diag_family, toy_A
+# from .inference import MixtureModel, summarize
+# from .design import run_adaptive, state_at
 
 METHODS = {  # name: (rule, may_pick_invalid)
     "IID-only": ("iid", False), "random": ("random", False), "uncertainty": ("unc", False),

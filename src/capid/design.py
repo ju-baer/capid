@@ -1,5 +1,5 @@
 """Intervention-selection rules and the sequential runner (works with simulated or real agents via `draw`)."""
-# from __future__ import annotations
+from __future__ import annotations
 # import numpy as np
 # from .inference import softmax_ll
 
@@ -40,7 +40,7 @@
 
 
 """Intervention-selection rules and the sequential runner. [v3: general K; adds 'gcopt' (greedy Fisher c-optimal) and 'scopt' (static Bayes c-optimal)]"""
-from __future__ import annotations
+# from __future__ import annotations
 import numpy as np
 from .inference import softmax_ll
 

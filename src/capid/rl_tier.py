@@ -1,7 +1,7 @@
 """Tier 2: PPO agents in the key-door gridworld. One job = train one agent + measure p_true on every diagnostic and held-out spec."""
-# from __future__ import annotations
-# import copy
-# from .spec import REF_SPECS, TRAIN_SPEC, diag_family, heldout_family, spec
+from __future__ import annotations
+import copy
+from .spec import REF_SPECS, TRAIN_SPEC, diag_family, heldout_family, spec
 
 # LEARNED = {   # condition -> training knobs (what could plausibly make an agent lean on mechanism / shortcut / prior)
 #     "standard": {},
@@ -45,9 +45,9 @@
 
 
 """Tier 2 (v3): PPO key-door agents; evaluation now includes exotic (non-spanned) shift family G1-G5."""
-from __future__ import annotations
-from .spec import REF_SPECS, TRAIN_SPEC, diag_family, heldout_family, spec
-from .gridworld import exotic_family
+# from __future__ import annotations
+# from .spec import REF_SPECS, TRAIN_SPEC, diag_family, heldout_family, spec
+# from .gridworld import exotic_family
 
 LEARNED = {
     "standard": {}, "rho0.8": dict(train=spec("tr", rho=0.8)), "domain_rand": dict(train=spec("tr", rho_choices=[0, .25, .5, .75, 1.])),

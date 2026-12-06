@@ -3,7 +3,7 @@
    flag  : one-hot over doors marking RULES[s]                                                      [shortcut]
    doors : fixed at the 4 edge midpoints; door 0 is the high-prior door (base rate of c=0)         [prior]
 Reaching door d ends the episode; reward 1 iff d == RULES[rule][c]. Horizon T = 2*size."""
-# from __future__ import annotations
+from __future__ import annotations
 # import numpy as np
 # from .spec import sample_obs, RULES
 
@@ -62,7 +62,7 @@ Reaching door d ends the episode; reward 1 iff d == RULES[rule][c]. Horizon T = 
 
 """Vectorised multi-step key-door gridworld. [v3: 'exotic' shifts that are NOT spanned by (c_dist, rho, noise_c)]
  extra spec fields: start='random' | obs_noise=sigma | T_frac=0.6 | scale_mult=(cue_mult, flag_mult)"""
-from __future__ import annotations
+# from __future__ import annotations
 import numpy as np
 from .spec import sample_obs, RULES, spec
 

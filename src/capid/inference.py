@@ -1,5 +1,5 @@
 """Likelihood inference for capability mixtures w in the K=3 simplex (grid posterior), two links, two regions."""
-# from __future__ import annotations
+from __future__ import annotations
 # import numpy as np
 # from scipy.stats import binom
 
@@ -63,7 +63,7 @@
 
 
 """Likelihood inference for capability mixtures w in the K-simplex (grid posterior), two links, two regions. [v3: general K]"""
-from __future__ import annotations
+# from __future__ import annotations
 import numpy as np
 from itertools import combinations
 from scipy.stats import binom

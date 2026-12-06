@@ -166,14 +166,6 @@
    "prior_init+true",
    "short_init+true"
   ],
-//   "conds_U": [
-//    "standard_U",
-//    "rho0.8_U",
-//    "domain_rand_U",
-//    "posdr_U",
-//    "posonly_U",
-//    "posnoisy_U"
-//   ]
   "conds_U": ["standard_U", "rho0.8_U", "domain_rand_U", "posdr_U", "posonly_U", "posnoisy30_U", "posnoisy60_U", "posnoisy80_U"]
  }
 }

@@ -1,9 +1,9 @@
 """Selective-risk analysis: boundary-heavy truths (w_mech near 0.5) and risk-coverage curves over the certification level delta."""
 from __future__ import annotations
 import numpy as np, pandas as pd
-from .inference import summarize
-from .design import run_adaptive, state_at
-from .sim import METHODS
+from ...capid_v3_patch.src.capid.inference import summarize
+from ...capid_v3_patch.src.capid.design import run_adaptive, state_at
+from ...capid_v3_patch.src.capid.sim import METHODS
 
 def boundary_truth(model, rng, band=(0.35, 0.65)):
     idx = np.where((model.grid[:, 0] >= band[0]) & (model.grid[:, 0] <= band[1]))[0]; return model.grid[rng.choice(idx)]

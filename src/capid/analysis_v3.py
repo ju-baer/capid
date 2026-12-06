@@ -2,7 +2,7 @@
 from __future__ import annotations
 import numpy as np, pandas as pd
 from scipy.stats import chi2
-from .inference import MixtureModel, summarize, deviance
+from ...capid_v3_patch.src.capid.inference import MixtureModel, summarize, deviance
 
 def build_A_names(records, keys, names, seeds=None, target=0.8):
     raw = np.zeros((len(keys), len(names)))

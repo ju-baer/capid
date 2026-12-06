@@ -2,9 +2,9 @@
 Policy = softmax over the 4 answer-letter logits at the answer position (closed set) => exact REINFORCE, exact expected success.
 Pure references are built by SFT on the reference training distributions (spec.REF_SPECS); learned agents by RL from the same checkpoint."""
 from __future__ import annotations
-import gc
-import numpy as np
-from .spec import REF_SPECS, TRAIN_SPEC, sample_obs, diag_family, heldout_family, spec
+# import gc
+# import numpy as np
+# from .spec import REF_SPECS, TRAIN_SPEC, sample_obs, diag_family, heldout_family, spec
 
 # ITEMS = ["apple", "pear", "plum", "fig"]; LETTERS = "ABCD"
 
@@ -80,9 +80,9 @@ from .spec import REF_SPECS, TRAIN_SPEC, sample_obs, diag_family, heldout_family
   * prompt-format shifts X1-X5 (not spanned by the spec knobs)
   * per-model hyper-parameters (model zoo), base-model reuse inside a warm container, gated models via HF token."""
 # from __future__ import annotations
-# import gc
-# import numpy as np
-# from .spec import REF_SPECS, TRAIN_SPEC, sample_obs, diag_family, heldout_family, spec
+import gc
+import numpy as np
+from .spec import REF_SPECS, TRAIN_SPEC, sample_obs, diag_family, heldout_family, spec
 
 ITEMS = ["apple", "pear", "plum", "fig"]; ITEMS2 = ["lamp", "chair", "desk", "shelf"]; LETTERS = "ABCD"
 REF_POS = spec("ref-pos", c_dist="uniform", rho=0.25, noise_c=1.0)            # + pos_rho=1.0 set below

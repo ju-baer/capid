@@ -173,6 +173,7 @@ def run_job(job):
         elif name == "posdr_U": rl(pos(TS, choices=[0, .25, .5, .75, 1.]), R_)
         elif name == "posonly_U": rl(dict(TS, rho=0.25), R_)
         elif name.startswith("posnoisy"): rl(dict(TS, rho=0.25, noise_c=float(name[len("posnoisy"):].split("_")[0] or 60) / 100), R_)
+        elif name.startswith("noisyctl"): rl(dict(TS, rho=0.25, noise_c=float(name[len("noisyctl"):].split("_")[0] or 60) / 100, pos_rho=0.25), R_)
         # elif name == "posnoisy_U": rl(dict(TS, rho=0.25, noise_c=0.6), R_)
         elif name == "base_random": rl(TS, R_, "random")
         elif name in ("prior_init+random", "prior_init+true"): sft(REF_SPECS["prior"], max(1, S_ // 3)); rl(TS, R_ // 2, "random" if name.endswith("random") else "true")

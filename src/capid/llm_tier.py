@@ -86,6 +86,7 @@ def run_job(job):
     model = get_peft_model(base, LoraConfig(r=z.get("lora_r", 16), lora_alpha=2 * z.get("lora_r", 16), target_modules=["q_proj", "k_proj", "v_proj", "o_proj"], task_type="CAUSAL_LM"))
     bs = z.get("batch", 32); params = [p for p in model.parameters() if p.requires_grad]
     S_ = cfg.get(f"sft_steps_{task}", cfg["sft_steps"]); R_ = cfg.get(f"rl_steps_{task}", cfg["rl_steps"])
+    S_mech = cfg.get(f"sft_steps_{task}_mech", S_)
 
     def logits4(prompts):
         enc = tok(prompts, return_tensors="pt", padding=True).to(dev); return model(**enc).logits[:, -1, :][:, ids].float()
@@ -109,7 +110,8 @@ def run_job(job):
 
     TS = train_spec(exp, task=task); tk = lambda sp: dict(sp, task=task)
     try:
-        if kind == "ref": sft(ref_spec(name, exp, task), S_)
+        # if kind == "ref": sft(ref_spec(name, exp, task), S_)
+        if kind == "ref": sft(ref_spec(name, exp, task), S_mech if name == "mech" else S_)
         elif name == "base": pass
         elif name in ("standard", "standard_U"): rl(TS, R_)
         elif name in ("rho0.8", "rho0.8_U"): rl(dict(TS, rho=0.8), R_)

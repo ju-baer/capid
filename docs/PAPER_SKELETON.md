@@ -20,7 +20,7 @@ You write the text. Every claim below has an evidence pointer; any number in the
 * Exp U (Qwen-3B/7B, 48 agents each, 13–15 reliant): sigma_min K3 0.585, K4 w/o P 0.266, K4 + P 0.525; K3 mech-dominant for 100% of reliant and non-reliant agents; K4-no-P: 0% / 86–91%; w_pos MAE vs proxy 0.297/0.323 → 0.010/0.012; relative deviance AUC 1.0 vs matched controls and natural agents (pooled, fixed direction); I0 score AUC 0.53/0.48 pooled; conformal leave-one-condition-out natural 1/30 per model, position 18/18; expansion 3/36 agents, 1/12 conditions, position 9/9; combined LOCO 3/66 [0.9%, 12.7%], 1/17 [0.1%, 28.7%]; two-stage: 0/66 natural confirmed, 27/27 position (26/27 at 0.1 for 7B).
 * Noncentral deviance check: mean within ≈1% at n ≥ 500; adaptive Le Cam holds in 3/3 non-trivial settings.
 
-## 3. Section plan (IJCAI: 7 pages + 2 references; a 9-page venue gets the appendix moves in brackets)
+## 3. Section plan (7 pages + 2 references; a 9-page venue gets the appendix moves in brackets)
 | Section | Pages | Must contain | Evidence |
 |---|---|---|---|
 | Introduction | 0.8 | the evaluation gap (score ≠ capability), the three contributions, the headline result (C3) | F1 |
@@ -57,7 +57,7 @@ Appendix: proofs T1–T5; design competitors (E1); validity ablation; overlap ab
 "Just regression on OOD scores?" F5 + label-budget table (state the catch-up). "Just c-optimal design?" Appendix E1 (say so). "Toy tasks?" two renderings × 3–5 models × RL gridworld; limitation stated. "Planted shortcut?" limitation + natural-agent controls + frozen replication. "Detector is score in disguise?" pooled fixed-direction AUC (I0 score 0.5, detector 1.0). "No calibrated null?" conformal, and the statement of what it assumes. "Anytime validity with estimated A?" T4 + robust-region table. "Circular references?" references by training distribution, held-out reference seeds, omitted nuisance never seen by the references. "Mechanism claims?" behavioural only.
 
 ## 7. Submission checklist
-Anonymised repo and config hashes; seeds and compute (GPU types, hours); pre-registration and deviations in the appendix; IJCAI AI-use disclosure and policy compliance (confirm with the organisers what applies to this project); reproducibility statement (one notebook, caches, Modal); ethics note (no human data); limitations section present; every number traceable to a CSV; all failed criteria reported.
+Anonymised repo and config hashes; seeds and compute (GPU types, hours); pre-registration and deviations in the appendix; reproducibility statement (one notebook, caches, Modal); ethics note (no human data); limitations section present; every number traceable to a CSV; all failed criteria reported.
 
 ## 8. Writing workflow that keeps the paper yours
 Write the claim sentences first (C1–C8, one sentence each, with a number); then caption F3–F7; then the theory statements; then the protocol; then the introduction last. Cut order if over length: C8 → E1 → overlap ablation → T5d proof → second-family detail (keep its headline number).

@@ -69,7 +69,9 @@ def frozen_detector(refs_new, old_agents, new_agents, F, AN, seed=1):
     ok = {}
     for sname in sets:
         t = tab[tab.test_set == sname]; r = t[t.group == "position"]; f = t[t.group == "natural"]
-        ok[sname] = dict(recall_ok=bool(len(r) and r.agent_rate.iloc[0] >= th["recall"] and r.cond_rate.iloc[0] >= th["recall"]), fpr_ok=bool(len(f) and f.agent_rate.iloc[0] <= th["fpr"] and f.cond_rate.iloc[0] <= th["fpr"]))
+        ok[sname] = dict(recall_ok=bool(len(r) and r.agent_rate.iloc[0] >= th["recall"] and r.cond_rate.iloc[0] >= th["recall"]),
+                 fpr_ok=(None if not len(f) else bool(f.agent_rate.iloc[0] <= th["fpr"] and f.cond_rate.iloc[0] <= th["fpr"])))
+        # ok[sname] = dict(recall_ok=bool(len(r) and r.agent_rate.iloc[0] >= th["recall"] and r.cond_rate.iloc[0] >= th["recall"]), fpr_ok=bool(len(f) and f.agent_rate.iloc[0] <= th["fpr"] and f.cond_rate.iloc[0] <= th["fpr"]))
     return tab, ok, dict(stat=stat, names=names, new=new, flag=flag, p=p, n_cal=len(cal), seeds=S_["seeds"], drop=drop)    
     # return tab, ok, dict(stat=stat, names=names, new=new, flag=flag, p=p, n_cal=len(cal))
 

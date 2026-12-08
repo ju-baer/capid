@@ -1,0 +1,17 @@
+\begin{table}
+\caption{Pre-registered confirmatory criteria.}
+\label{tab:verdict}
+\begin{tabular}{lllr}
+\toprule
+ & criterion & detail & pass \\
+\midrule
+0 & R1 prediction, table family: CAPID within 0.03 of ridge in >=2/3 models and below IID & \{'models': 1, 'within\_margin': 1, 'beats\_IID\_all': True\} & False \\
+1 & R2 prediction, arithmetic family & \{'models': 1, 'within\_margin': 1, 'beats\_IID\_all': True\} & False \\
+2 & R4 w\_pos MAE < .05 with P2 (table) &  & True \\
+3 & R4 w\_pos MAE < .05 with P2 (arith) &  & True \\
+4 & R5 calibration gate passed for all references & \{'table main': [], 'table U': [], 'arith main': ['Llama-3.2-3B-Instruct', 'Qwen2.5-3B-Instruct'], 'arith U': []\} & False \\
+5 & R7a noncentral deviance: mean within 5\% at n>=500 & 0.018 & True \\
+6 & R7b adaptive Le Cam bound holds (non-trivial budgets) &  & True \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,6 +1,7 @@
 criterion,detail,pass
-"R1 prediction, table family: CAPID within 0.03 of ridge in >=2/3 models and below IID","{'models': 1, 'within_margin': 1, 'beats_IID_all': True}",False
+"R1 prediction, table family: CAPID within 0.03 of ridge in >=2/3 models and below IID","{'models': 3, 'within_margin': 3, 'beats_IID_all': True}",True
 "R2 prediction, arithmetic family","{'models': 1, 'within_margin': 1, 'beats_IID_all': True}",False
+"R3 detector, table family: recall>=.9 and FPR<=.1 (agent AND condition level)","per model: {""Qwen2.5-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": true, ""fpr_ok"": true}, ""new conditions"": {""recall_ok"": true, ""fpr_ok"": true}}}",True
 R4 w_pos MAE < .05 with P2 (table),,True
 R4 w_pos MAE < .05 with P2 (arith),,True
 R5 calibration gate passed for all references,"{'table main': [], 'table U': [], 'arith main': ['Llama-3.2-3B-Instruct', 'Qwen2.5-3B-Instruct'], 'arith U': []}",False

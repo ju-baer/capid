@@ -56,7 +56,8 @@ def frozen_detector(refs_new, old_agents, new_agents, F, AN, seed=1):
     min_p = 1.0 / (len(cal) + 1)
     if min_p > th["alpha"]: raise ValueError(f"calibration set too small: smallest attainable p-value is {min_p:.3f} > alpha={th['alpha']}; need >= {int(1/th['alpha'])} calibration agents")
     p = np.array([(1 + (cal >= s).sum()) / (len(cal) + 1) for s in stat]); flag = p <= th["alpha"]; conf = flag & (drop > th["confirm_drop"])
-    grp = np.where(np.char.startswith(names, "posnoisy"), "position", "natural"); new = ~is_old
+    # grp = np.where(np.char.startswith(names, "posnoisy"), "position", "natural"); new = ~is_old
+    grp = np.where(np.char.startswith(names, "posnoisy") | np.char.startswith(names, "sftmix"), "position", "natural"); new = ~is_old
     sets = {"new seeds, old conditions": new & ~np.isin(names, list(new_nat | new_pos)), "new conditions": new & np.isin(names, list(new_nat | new_pos))}; rows = []
     for sname, msk in sets.items():
         for g in ("natural", "position"):

@@ -142,6 +142,7 @@ def run_job(job):
         elif name == "base_random": rl(TS, R_, "random")
         elif name in ("prior_init+random", "prior_init+true"): sft(tk(REF_SPECS["prior"]), max(1, S_ // 3)); rl(TS, R_ // 2, "random" if name.endswith("random") else "true")
         elif name == "short_init+true": sft(tk(REF_SPECS["short"]), max(1, S_ // 3)); rl(TS, R_ // 2)
+        elif name.startswith("sftmix"): sft_mix(int(name[len("sftmix"):].split("_")[0]) / 100, cfg.get(f"sft_steps_{task}_mech", S_))
         else: raise ValueError(name)
         p = {sp["key"]: eval_p(sp, cfg["n_eval_diag"] if sp["key"][0] in "IP" else cfg["n_eval_held"])[0] for sp in eval_specs(exp, task=task)}; _, ent = eval_p(TS, cfg["n_eval_diag"])
     finally:

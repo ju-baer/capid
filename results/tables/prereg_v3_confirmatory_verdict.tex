@@ -6,13 +6,14 @@
  & criterion & detail & pass \\
 \midrule
 0 & R1 prediction, table family: CAPID within 0.03 of ridge in >=2/3 models and below IID & \{'models': 3, 'within\_margin': 3, 'beats\_IID\_all': True\} & True \\
-1 & R2 prediction, arithmetic family & \{'models': 1, 'within\_margin': 1, 'beats\_IID\_all': True\} & False \\
-2 & R3 detector, table family: recall>=.9 and FPR<=.1 (agent AND condition level) & per model: \{"Qwen2.5-3B-Instruct": \{"new seeds, old conditions": \{"recall\_ok": true, "fpr\_ok": true\}, "new conditions": \{"recall\_ok": true, "fpr\_ok": true\}\}\} & True \\
-3 & R4 w\_pos MAE < .05 with P2 (table) &  & True \\
-4 & R4 w\_pos MAE < .05 with P2 (arith) &  & True \\
-5 & R5 calibration gate passed for all references & \{'table main': [], 'table U': [], 'arith main': ['Llama-3.2-3B-Instruct', 'Qwen2.5-3B-Instruct'], 'arith U': []\} & False \\
-6 & R7a noncentral deviance: mean within 5\% at n>=500 & 0.018 & True \\
-7 & R7b adaptive Le Cam bound holds (non-trivial budgets) &  & True \\
+1 & R2 prediction, arithmetic family & \{'models': 3, 'within\_margin': 3, 'beats\_IID\_all': True\} & True \\
+2 & R3 detector, table family: recall>=.9 and FPR<=.1 (agent AND condition level) & per model: \{"Qwen2.5-3B-Instruct": \{"new seeds, old conditions": \{"recall\_ok": true, "fpr\_ok": true\}, "new conditions": \{"recall\_ok": true, "fpr\_ok": true\}\}, "Llama-3.2-3B-Instruct": \{"new seeds, old conditions": \{"recall\_ok": true, "fpr\_ok": null\}, "new conditions": \{"recall\_ok": true, "fpr\_ok": false\}\}\} & False \\
+3 & R3 detector, arithmetic family & per model: \{"Qwen2.5-3B-Instruct": \{"new seeds, old conditions": \{"recall\_ok": false, "fpr\_ok": false\}, "new conditions": \{"recall\_ok": false, "fpr\_ok": false\}\}\} & False \\
+4 & R4 w\_pos MAE < .05 with P2 (table) &  & True \\
+5 & R4 w\_pos MAE < .05 with P2 (arith) &  & True \\
+6 & R5 calibration gate passed for all references & \{'table main': [], 'table U': [], 'arith main': [], 'arith U': []\} & True \\
+7 & R7a noncentral deviance: mean within 5\% at n>=500 & 0.018 & True \\
+8 & R7b adaptive Le Cam bound holds (non-trivial budgets) &  & True \\
 \bottomrule
 \end{tabular}
 \end{table}

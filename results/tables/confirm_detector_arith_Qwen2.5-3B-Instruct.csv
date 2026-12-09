@@ -1,0 +1,5 @@
+test_set,group,agents,flagged_agents,agent_rate,agent_ci,conditions,flagged_conditions,cond_rate,cond_ci,confirmed_after_P1
+"new seeds, old conditions",natural,8,1,0.125,"(0.0031597235312519063, 0.5265096708752065)",8,1,0.125,"(0.0031597235312519063, 0.5265096708752065)",0
+"new seeds, old conditions",position,12,2,0.16666666666666666,"(0.020862525460092374, 0.48413774868596715)",3,0,0.0,"(0.0, 0.7075982261787133)",0
+new conditions,natural,16,2,0.125,"(0.01551360381541388, 0.3834762368492636)",4,0,0.0,"(0.0, 0.6023646356164746)",0
+new conditions,position,8,0,0.0,"(0.0, 0.36941664755281917)",2,0,0.0,"(0.0, 0.841886116991581)",0

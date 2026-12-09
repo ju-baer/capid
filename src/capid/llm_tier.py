@@ -94,6 +94,14 @@ def run_job(job):
         opt = torch.optim.AdamW(params, lr=z["lr_sft"]); model.train()
         for _ in range(steps):
             pr, c = make_batch(sp, bs, rng); loss = F.cross_entropy(logits4(pr), torch.as_tensor(c, device=dev)); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step()
+
+    def sft_mix(frac_pos, steps):
+        opt = torch.optim.AdamW(params, lr=z["lr_sft"]); model.train(); n1 = int(round(bs * frac_pos))
+        for _ in range(steps):
+            P1, c1 = make_batch(ref_spec("pos", exp, task), n1, rng) if n1 > 0 else ([], np.array([], dtype=int))
+            P0, c0 = make_batch(ref_spec("mech", exp, task), bs - n1, rng)
+            loss = F.cross_entropy(logits4(P1 + P0), torch.as_tensor(np.concatenate([c1, c0]), device=dev)); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step()
+
     def rl(sp, steps, reward="true"):
         opt = torch.optim.AdamW(params, lr=z["lr_rl"]); model.train()
         for _ in range(steps):

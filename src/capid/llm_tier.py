@@ -101,12 +101,21 @@ def run_job(job):
             r = (a == ct).float() if reward == "true" else (torch.rand(bs, device=dev) < .5).float()
             loss = -((r - r.mean()) * logp.gather(1, a[:, None])[:, 0]).mean(); opt.zero_grad(); loss.backward(); torch.nn.utils.clip_grad_norm_(params, 1.0); opt.step()
     @torch.no_grad()
+    # def eval_p(sp, n):
+    #     model.eval(); ps, es = [], []
+    #     for i in range(0, n, 32):
+    #         m = min(32, n - i); pr, c = make_batch(sp, m, rng); p = F.softmax(logits4(pr), -1)
+    #         ps.append(p[torch.arange(m), torch.as_tensor(c, device=dev)].cpu()); es.append((-(p * (p + 1e-12).log()).sum(-1)).cpu())
+    #     model.train(); return float(torch.cat(ps).mean()), float(torch.cat(es).mean())
+
     def eval_p(sp, n):
         model.eval(); ps, es = [], []
+        erng = np.random.default_rng([777, abs(hash(sp["key"])) % (2**31)])      # same prompts for every agent, model and condition
         for i in range(0, n, 32):
-            m = min(32, n - i); pr, c = make_batch(sp, m, rng); p = F.softmax(logits4(pr), -1)
+            m = min(32, n - i); pr, c = make_batch(sp, m, erng); p = F.softmax(logits4(pr), -1)
             ps.append(p[torch.arange(m), torch.as_tensor(c, device=dev)].cpu()); es.append((-(p * (p + 1e-12).log()).sum(-1)).cpu())
         model.train(); return float(torch.cat(ps).mean()), float(torch.cat(es).mean())
+
 
     TS = train_spec(exp, task=task); tk = lambda sp: dict(sp, task=task)
     try:

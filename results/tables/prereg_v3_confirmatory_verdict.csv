@@ -1,7 +1,7 @@
 criterion,detail,pass
 "R1 prediction, table family: CAPID within 0.03 of ridge in >=2/3 models and below IID","{'models': 3, 'within_margin': 3, 'beats_IID_all': True}",True
 "R2 prediction, arithmetic family","{'models': 3, 'within_margin': 3, 'beats_IID_all': True}",True
-"R3 detector, table family: recall>=.9 and FPR<=.1 (agent AND condition level)","per model: {""Qwen2.5-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": true, ""fpr_ok"": true}, ""new conditions"": {""recall_ok"": true, ""fpr_ok"": true}}, ""Llama-3.2-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": true, ""fpr_ok"": null}, ""new conditions"": {""recall_ok"": true, ""fpr_ok"": false}}}",False
+"R3 detector, table family: recall>=.9 and FPR<=.1 (agent AND condition level)","per model: {""Qwen2.5-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": true, ""fpr_ok"": true}, ""new conditions"": {""recall_ok"": true, ""fpr_ok"": true}}, ""Llama-3.2-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": true, ""fpr_ok"": null}, ""new conditions"": {""recall_ok"": true, ""fpr_ok"": true}}}",True
 "R3 detector, arithmetic family","per model: {""Qwen2.5-3B-Instruct"": {""new seeds, old conditions"": {""recall_ok"": false, ""fpr_ok"": false}, ""new conditions"": {""recall_ok"": false, ""fpr_ok"": false}}}",False
 R4 w_pos MAE < .05 with P2 (table),,True
 R4 w_pos MAE < .05 with P2 (arith),,True

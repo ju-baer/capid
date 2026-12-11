@@ -1,6 +1,5 @@
 # Deviations from PREREG_v3 — log (document date 2026-12-07)
-Everything below was decided **after** looking at data unless marked otherwise. Every item is **exploratory** in the paper and stays out of the abstract. Fill the per-row dates/commits with
-`git log --date=short --format="%ad %h %s" -- docs configs src notebooks` (I cannot see your repository history, so I have not invented dates or hashes).
+Everything below was decided **after** looking at data unless marked otherwise. Every item is **exploratory** in the paper and stays out of the abstract. 
 
 | # | Change | What was seen | Why | Date | Commit | Status |
 |---|---|---|---|---|---|---|

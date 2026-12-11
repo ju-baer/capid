@@ -33,7 +33,7 @@ This is a structure and evidence map, not manuscript text. Every number below is
 * **Arithmetic exploratory.** RL position agents collapsed to the prior (drop ≤ 0.03). SFT-mixture agents: drops 0.167/0.455/0.693 → statistic 30.9/81.2/159.7 (Spearman 0.917, n = 9); all-natural calibration (48 agents): 8/9 detected, LOCO natural false positives 2/48.
 * **Pre-registered verdict:** 8 of 9 criteria pass; arithmetic R3 fails (not evaluable); arithmetic R4 passes vacuously; Llama's old-condition natural set not evaluable.
 
-## 3. Structure with page budget (IJCAI 7 pages + 2 references; the 9-page variant moves the bracketed parts back in)
+## 3. Structure with page budget (7 pages + 2 references; the 9-page variant moves the bracketed parts back in)
 | Section | Pages | Purpose | Must contain | Claims | Figure/Table |
 |---|---|---|---|---|---|
 | 1 Introduction | 0.8 | the gap; why a score is not capability; three contributions; headline finding | one concrete example of two agents with equal score and different mechanisms; the C3 number | C1, C3 | F1 |
@@ -96,8 +96,8 @@ Topics: shortcut learning and goal misgeneralisation; spurious/random rewards in
 ## 11. Terminology (keep consistent)
 *Mechanism* (reference behaviour by construction), *mixture/profile* (w), *battery* (set of valid interventions), *certificate* (certified / abstain), *detector statistic* (D_K − D_{K+1}), *screen* (conformal flag), *confirmation* (behavioural P1 drop), *planted* vs *natural* agents, *spanned* vs *exotic* shifts.
 
-## 12. Submission checklist (IJCAI-style; confirm every item with the call for papers)
-Double-blind: anonymise paper, supplement, code and config hashes. Page limits and reference pages. Reciprocal-review obligation. Generative-AI policy: confirm what is allowed and how to disclose (log in `PREREG_v3_DEVIATIONS.md` §G). Reproducibility checklist: one notebook, frozen configs, caches, seeds, hardware and hours. Compute disclosure (GPU types and approximate cost). Ethics/broader impact: no human data; evaluation methodology only. Every number traceable to a CSV; all failed or vacuous criteria reported. Code/data release plan (anonymous during review).
+## 12. Submission checklist
+Double-blind: anonymise paper, supplement, code and config hashes. Page limits and reference pages. Reciprocal-review obligation. Reproducibility checklist: one notebook, frozen configs, caches, seeds, hardware and hours. Compute disclosure (GPU types and approximate cost). Ethics/broader impact: no human data; evaluation methodology only. Every number traceable to a CSV; all failed or vacuous criteria reported. Code/data release plan (anonymous during review).
 
 ## 13. Writing workflow and schedule (verify the deadlines yourself: abstract Jan 4, full paper Jan 11)
 Order: (1) one-sentence claims C1–C10 with their numbers; (2) captions F3–F7 and T1–T3; (3) theory statements, then proofs; (4) protocol and limitations; (5) related work from the audit; (6) introduction and abstract last. Suggested blocks: through Dec 14 claims, captions, theory statements; Dec 15–21 proofs and protocol; Dec 22–28 results and limitations; Dec 29–Jan 3 related work, introduction, abstract; Jan 4 abstract submission; Jan 5–10 internal review, appendix, anonymisation, checklist; Jan 11 submit.

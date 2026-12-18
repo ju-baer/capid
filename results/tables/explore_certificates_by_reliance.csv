@@ -1,0 +1,19 @@
+model,battery,group,n,certified_mech,abstained,certified_not
+Qwen2.5-3B-Instruct,"K=3, I0-I7",reliant (drop>0.2),15,15,0,0
+Qwen2.5-3B-Instruct,"K=3, I0-I7",strongly reliant (drop>0.5),11,11,0,0
+Qwen2.5-3B-Instruct,"K=3, I0-I7",non-reliant (drop<=0.2),33,32,1,0
+Qwen2.5-3B-Instruct,"K=4, I0-I7",reliant (drop>0.2),15,0,0,15
+Qwen2.5-3B-Instruct,"K=4, I0-I7",strongly reliant (drop>0.5),11,0,0,11
+Qwen2.5-3B-Instruct,"K=4, I0-I7",non-reliant (drop<=0.2),33,4,26,3
+Qwen2.5-3B-Instruct,"K=4, +P1,P2",reliant (drop>0.2),15,4,0,11
+Qwen2.5-3B-Instruct,"K=4, +P1,P2",strongly reliant (drop>0.5),11,0,0,11
+Qwen2.5-3B-Instruct,"K=4, +P1,P2",non-reliant (drop<=0.2),33,33,0,0
+Qwen2.5-7B-Instruct,"K=3, I0-I7",reliant (drop>0.2),13,13,0,0
+Qwen2.5-7B-Instruct,"K=3, I0-I7",strongly reliant (drop>0.5),9,9,0,0
+Qwen2.5-7B-Instruct,"K=3, I0-I7",non-reliant (drop<=0.2),35,35,0,0
+Qwen2.5-7B-Instruct,"K=4, I0-I7",reliant (drop>0.2),13,0,0,13
+Qwen2.5-7B-Instruct,"K=4, I0-I7",strongly reliant (drop>0.5),9,0,0,9
+Qwen2.5-7B-Instruct,"K=4, I0-I7",non-reliant (drop<=0.2),35,3,27,5
+Qwen2.5-7B-Instruct,"K=4, +P1,P2",reliant (drop>0.2),13,4,0,9
+Qwen2.5-7B-Instruct,"K=4, +P1,P2",strongly reliant (drop>0.5),9,0,0,9
+Qwen2.5-7B-Instruct,"K=4, +P1,P2",non-reliant (drop<=0.2),35,35,0,0
